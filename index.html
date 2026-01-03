@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sakura Journey | Turismo Premium en Japón</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --rojo:#a32020;
+    --crema:#f6f1e9;
+    --beige:#e7d8b1;
+    --verde:#4e6f50;
+    --oscuro:#1f1f1f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:var(--crema);
+    color:var(--oscuro);
+}
+
+header{
+    background:linear-gradient(to right,var(--rojo),var(--verde));
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+header h1{
+    font-size:3rem;
+    letter-spacing:2px;
+}
+
+nav{
+    background:var(--beige);
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--oscuro);
+    font-weight:bold;
+}
+
+nav a:hover{color:var(--rojo);}
+
+.hero{
+    height:450px;
+    background:url("https://images.unsplash.com/photo-1549692520-acc6669e2f0c") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero div{
+    background:rgba(0,0,0,.6);
+    color:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+section{
+    padding:60px 8%;
+}
+
+h2{
+    margin-bottom:25px;
+    color:var(--rojo);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content ul{
+    margin-top:10px;
+    padding-left:18px;
+}
+
+.card-content li{
+    margin-bottom:6px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    background:var(--verde);
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{background:var(--rojo);}
+
+.form-container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    max-width:600px;
+    margin:auto;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+.form-container input, .form-container select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.payment{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.socials a{
+    text-decoration:none;
+    color:white;
+    background:var(--rojo);
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+footer{
+    background:var(--oscuro);
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:60px;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:var(--crema);
+    padding:30px;
+    border-radius:15px;
+    max-width:450px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sakura Journey</h1>
+    <p>Turismo cultural, espiritual y moderno por Japón</p>
+</header>
+
+<nav>
+    <a href="#tours">Tours</a>
+    <a href="#registro">Cuenta</a>
+    <a href="#pago">Pago</a>
+    <a href="#redes">Redes</a>
+</nav>
+
+<div class="hero">
+    <div>
+        <h2>Viví Japón como un local</h2>
+        <p>Templos, monjes, ciudades, naturaleza y cultura real</p>
+    </div>
+</div>
+
+<section id="tours">
+<h2>Experiencias Turísticas</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26">
+<div class="card-content">
+<h3>Kyoto Espiritual</h3>
+<ul>
+<li>Duración: 8 horas</li>
+<li>Templos: Kinkaku-ji, Fushimi Inari</li>
+<li>Monjes budistas y ceremonias</li>
+<li>Paradas gastronómicas tradicionales</li>
+<li>Parques y jardines zen</li>
+</ul>
+<button onclick="reservar('Kyoto Espiritual')">Reservar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1549693578-d683be217e58">
+<div class="card-content">
+<h3>Tokio Urbano</h3>
+<ul>
+<li>Duración: 10 horas</li>
+<li>Shibuya, Akihabara, Asakusa</li>
+<li>Actividades recreativas y shopping</li>
+<li>Restaurantes y street food</li>
+</ul>
+<button onclick="reservar('Tokio Urbano')">Reservar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e">
+<div class="card-content">
+<h3>Nara & Naturaleza</h3>
+<ul>
+<li>Duración: 6 horas</li>
+<li>Parques naturales y ciervos</li>
+<li>Templos históricos</li>
+<li>Almuerzo tradicional japonés</li>
+</ul>
+<button onclick="reservar('Nara & Naturaleza')">Reservar</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="registro">
+<h2>Crear Cuenta</h2>
+<div class="form-container">
+<input type="text" placeholder="Nombre completo">
+<input type="email" placeholder="Correo electrónico">
+<input type="password" placeholder="Contraseña">
+<input type="password" placeholder="Confirmar contraseña">
+<select>
+<option>Día de viaje</option>
+<option>Primavera</option>
+<option>Verano</option>
+<option>Otoño</option>
+<option>Invierno</option>
+</select>
+<button>Crear cuenta</button>
+</div>
+</section>
+
+<section id="pago">
+<h2>Medios de Pago</h2>
+<div class="form-container">
+<div class="payment">
+<input type="text" placeholder="Número de tarjeta">
+<input type="text" placeholder="Nombre en tarjeta">
+<input type="text" placeholder="MM/AA">
+<input type="text" placeholder="CVV">
+</div>
+<button>Simular Pago</button>
+<p style="margin-top:10px;font-size:.9rem;">Aceptamos Visa, MasterCard, Amex, PayPal y Transferencia</p>
+</div>
+</section>
+
+<section id="redes">
+<h2>Seguinos</h2>
+<div class="socials">
+<a href="#">Instagram: @SakuraJourneyJP</a>
+<a href="#">Facebook: Sakura Journey</a>
+<a href="#">X: @SakuraTravel</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Sakura Journey - Turismo Premium Japón</p>
+<p>Contacto: info@sakurajourney.jp</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3 id="modalText"></h3>
+<button onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<script>
+function reservar(tour){
+document.getElementById("modalText").innerText=
+"Reserva iniciada para el tour: "+tour;
+document.getElementById("modal").style.display="flex";
+}
+
+function cerrar(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
